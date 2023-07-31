@@ -2,7 +2,8 @@ Install `query-kit` with npm :
 ```
 > npm i @query-kit/vue
 ```
-**Warning!** if you use `vite`, in your dev environnement, you have to specify the following vite configuration (`vite.config.js`) : 
+**Warning!**
+If you use `vite`, in your dev environnement, you have to specify the following vite configuration (`vite.config.js`) : 
 ```JS
 optimizeDeps: {
   exclude: ['@query-kit/vue'],
