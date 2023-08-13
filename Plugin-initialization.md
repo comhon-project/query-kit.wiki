@@ -1,5 +1,5 @@
 # Import and use plugin
-fisrt you have to define your plugin configuration : 
+first you have to define your plugin configuration : 
 ```JS
 import { plugin } from "@query-kit/vue";
 
