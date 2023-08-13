@@ -39,7 +39,7 @@ data.filter // the request filters
 data.properties // the properties that must be returned for each returned items
 ```
 
-the requester MUST return an object with that contains: 
+the requester MUST return an object that contains: 
 * a `count` value that correspond to total items count that respect filter (not only returned items count)
 * a `collection` that is an array of items.
 
