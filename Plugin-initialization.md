@@ -11,7 +11,9 @@ app.use(plugin, {
 # Configurations
 ## Requester
 |key|type|required
+|-|-|-
 |requester|function or object|true
+
 The requester that will fetch data from server. If config is an object, it MUST contain `request` property that contain a value of type function.
 The request function MUST return a promise that contains results of search request. The first parameter is the request data.
 
@@ -43,9 +45,23 @@ the requester MUST return an object that contains:
 * a `count` value that correspond to total items count that respect filter (not only returned items count)
 * a `collection` that is an array of items.
 
+example: 
+```JS
+{
+  count: 245,
+  collection: [
+    {id:25, first_name: 'Jane'},
+    {id:25, first_name: 'John'},
+    /* ... */
+  ]
+}
+```
+
 ## Schema loader
 |key|type|required
+|-|-|-
 |schemaLoader|function or object|true
+
 The schema loader that will load you models structure. If config is an object, it MUST contain `load` property that contain a value of type function.
 The load function MUST return a promise that contains the model structure. the first parameter is the model name.
 
@@ -70,12 +86,14 @@ const config = {
 }
 ```
 Of course, shemas should be retrieved from server.
-In thie previous example we can see that ower `user` model has 4 properties but only 2 are filtrable.
+In the previous example we can see that the `user` model has 4 properties but only 2 are filtrable.
 
 ## Icons
 ### Icons
 |key|type|required
+|-|-|-
 |icons|object|false
+
 You may register some icons that will be used to display some contents, typically some buttons will use icons if you define them. Each key is the context where icon will be used, each value permit to determine witch icon to display.
 
 Example:
@@ -88,12 +106,16 @@ const iconList = {
 
 ### Icon component
 |key|type|required|default
+|-|-|-|-
 |iconComponent|object|false|i
+
 The component to use to display icon. It may be a simple HTML tag or vue component.
 
 ### Icon prop name
 |key|type|required|default
+|-|-|-|-
 |iconPropName|object|false|class
+
 The prop name where the icon value will be placed.
 
 ### icons config example
@@ -111,10 +133,13 @@ it will render the following add icon:
 ```HTML
 <i class="fa fa-plus"></i>
 ```
+You can find all icons keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js)
 
 ## Classes
 |key|type|required
+|-|-|-
 |classes|object|false
+
 By default render HTML elements will have some predifined classes, but you may override this classes names to define your own classes to use.
 Note: if you don't use predifined themes. the default classes comes without any style. So you can customize them as you want.
 
@@ -128,9 +153,12 @@ const config = {
   }
 }
 ```
-|key|type|required
-|classes|object|false
+You can find all classes keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/ClassManager.js)
 ## Inputs
+|key|type|required
+|-|-|-
+|inputs|object|false
+
 You may define some custom input to filter your search. Basic properties filters has predefined inputs (like string, integer, date, enumerations...) but for more complex properties that have a very specific type, this is typically where you should use cunstom inputs. You can override existing basic inputs too.
 Custom inputs are components that will render the filter and that will return the filter value typed by the user.
 To register the component, you will have to link it to a property type.
@@ -145,21 +173,28 @@ const config = {
   }
 }
 ```
+You can find all predefined inputs keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/InputManager.js)
 
 ## Default locale
 |key|type|required|default
+|-|-|-|-
 |defaultLocale|string|false|en
+
 The default locale to use.
 
 ## Fallback locale
 |key|type|required|default
+|-|-|-|-
 |fallbackLocale|string|false|en
+
 The fallback locale to use when a translation is not found in current locale.
 
 
 ## Schema locale loader
 |key|type|required
+|-|-|-
 |schemaLocaleLoader|function or object|false
+
 You may define translations for your schema properties. If config is an object, it MUST contain `load` property that contain a value of type function.
 The load function MUST return a promise that contains transaltions. the first parameter is the model name. the second is the current locale.
 
@@ -195,7 +230,9 @@ Of course, translations should be retrieved from server.
 
 ## render HTML
 |key|type|required|default
+|-|-|-|-
 |renderHtml|boolean|false|false
+
 By default properties with type `html` are rendered as simple text to prevent XSS attack. but you may render them as HTML by setting `renderHtml` as `true`.
 ```JS
 const config = {
