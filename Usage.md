@@ -88,8 +88,8 @@ import Search from '@query-kit/vue';
 ## Allowed scopes
 ## Allowed properties
 ## Allowed operators
-a
-a
+aaze
+azae
 a
 a
 a
