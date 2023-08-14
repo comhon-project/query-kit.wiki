@@ -7,10 +7,10 @@ The query builder component will permit to user to build its request by defining
 |modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.
 |model|string|true|-| The model name
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
-|computedScopes|object|false|-| Build and inject filters in query. More information [here](Usage#computed-scopes).
-|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.. More information [here](Usage#allowed-scopes).
-|allowedProperties|object|false|-| Restrict allowed properties that may be part of query.. More information [here](Usage#allowed-properties).
-|allowedOperators|object|false|-| Restrict allowed operators that may be part of query.. More information [here](Usage#allowed-operators).
+|computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
+|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
+|allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
+|allowedOperators|object|false|-| Restrict allowed operators that may be part of query.<br />More information [here](Usage#allowed-operators).
 |displayOperator|boolean or object|false|true| Display operators.
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
@@ -88,3 +88,30 @@ import Search from '@query-kit/vue';
 ## Allowed scopes
 ## Allowed properties
 ## Allowed operators
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
