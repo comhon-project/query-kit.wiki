@@ -19,9 +19,13 @@ The query builder component will permit to user to build its request by defining
 |id|string|false|-| The html element id.
 
 ## Computed scopes
+Build and inject filters in query.
 ## Allowed scopes
+Restrict allowed scopes that may be part of query.
 ## Allowed properties
+Restrict allowed properties that may be part of query.
 ## Allowed operators
+Restrict allowed operators that may be part of query.
 
 # Collection component
 The collection component will display data fetched.
@@ -29,8 +33,8 @@ The collection component will display data fetched.
 ## props
 |key|type|required|default|description
 |-|-|-|-|-
-|model|string|true|-|
-|columns|array|true|-|
+|model|string|true|-| The model name
+|columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
 |filter|object|false|-|
 |directQuery|boolean|true|-|
 |limit|integer|true|-|
@@ -43,9 +47,12 @@ The collection component will display data fetched.
 |displayCount|boolean|false|-|
 |displayShortcuts|boolean|false|false|
 |onExport|function|false|-|
-|userTimezone|string|false|UTC|
-|requestTimezone|string|false|UTC|
+|userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
+|requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |requester|function or object|false|-|
+
+## Columns
+Columns to display in collection table.
 
 # Search component
 The search component combine both previous components. That permit you to load the search very easily with only one component.
