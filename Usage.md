@@ -18,6 +18,11 @@ The query builder component will permit to user to build its request by defining
 |displayShortcuts|boolean|false|false| Display shortcuts (buttons for keyboard users)
 |id|string|false|-| The html element id.
 
+## Computed scopes
+## Allowed scopes
+## Allowed properties
+## Allowed operators
+
 # Collection component
 The collection component will display data fetched.
 
@@ -82,59 +87,3 @@ import Search from '@query-kit/vue';
   <Search model="user" />
 </template>
 ```
-
-# Props Explained
-## Computed scopes
-## Allowed scopes
-## Allowed properties
-## Allowed operators
-aaze
-
-azae
-
-a
-
-a
-
-a
-
-a
-a
-
-a
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-a
-
-
-a
-a
