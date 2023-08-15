@@ -1,6 +1,20 @@
 # Query builder component
 The query builder component will permit to user to build its request by defining some filters.
 
+## Usage
+```JS
+<script setup>
+import { ref } from "vue";
+import { Builder } from '@query-kit/vue';
+
+const filter = ref({});
+</script>
+
+<template>
+  <Builder model="user" v-model="filter"/>
+</template>
+```
+
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
@@ -41,6 +55,17 @@ A `go-to-collection` event is triggered when the user want to scroll to the coll
 
 # Collection component
 The collection component will display data fetched.
+
+## Usage
+```JS
+<script setup>
+import { Collection } from '@query-kit/vue';
+</script>
+
+<template>
+  <Collection model="user" :columns="['first_name', 'last_name']" :limit="20" :direct-query="true"/>
+</template>
+```
 
 ## Props
 |key|type|required|default|description
@@ -86,14 +111,14 @@ The `go-to-filter` event is triggered when the user want to scroll to the filter
 # Search component
 The search component combine both previous components. That permit you to load the search very easily with only one component.
 
-## Example
+## Usage
 ```JS
 <script setup>
-import Search from '@query-kit/vue';
+import { Search } from '@query-kit/vue';
 </script>
 
 <template>
-  <Search model="user" :columns="['first_name', 'last_name']" limit="20"/>
+  <Search model="user" :columns="['first_name', 'last_name']" :limit="20"/>
 </template>
 ```
 
