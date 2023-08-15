@@ -102,7 +102,7 @@ The search component combine both previous components. That permit you to load t
 |deferred|number|false|1000| Time to wait after a user input to request server (only if manually is false).
 |columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
 |filter|object|false|-| The filter to apply when requesting server.
-|directQuery|boolean|true|-| Request server and display results when component is mounted.
+|directQuery|boolean|false|true| Request server and display results when component is mounted.
 |limit|integer|true|-| The count limit of fetched items
 |offset|string|false|0| The offset of items to fetch
 |quickSort|boolean|false|true| Display quick sort (permit to sort results when click on collection column header).
