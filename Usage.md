@@ -86,6 +86,17 @@ The `go-to-filter` event is triggered when the user want to scroll to the filter
 # Search component
 The search component combine both previous components. That permit you to load the search very easily with only one component.
 
+## Example
+```JS
+<script setup>
+import Search from '@query-kit/vue';
+</script>
+
+<template>
+  <Search model="user" :columns="['first_name', 'last_name']" limit="20"/>
+</template>
+```
+
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
@@ -116,14 +127,3 @@ The search component combine both previous components. That permit you to load t
 More details [here](Usage#row-click).
 ### Export
 More details [here](Usage#export).
-
-## Example
-```JS
-<script setup>
-import Search from '@query-kit/vue';
-</script>
-
-<template>
-  <Search model="user" />
-</template>
-```
