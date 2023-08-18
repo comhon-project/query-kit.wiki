@@ -29,7 +29,6 @@ const filter = ref({});
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |deferred|number|false|1000| Time to wait after a user input to compute the query.
-|displayShortcuts|boolean|false|false| Display shortcuts (buttons for keyboard users)
 |id|string|false|-| The html element id.
 
 ### Computed scopes
@@ -46,11 +45,6 @@ Restrict allowed operators that may be part of query.
 A `computed` event is triggered when user update query filter (the event is deferred according `deferred` props). The computed filter format may be different than the original filter. It is the computed filter that will be used when requesting sever. The computed filter is given to the event listener as first parameter.
 ```JS
 <Builder @computed="(computedFilter) => handle(computedFilter)" />
-```
-### Go to collection
-A `go-to-collection` event is triggered when the user want to scroll to the collection (when use "go to collection" shortcut for keyboard users).
-```JS
-<Builder @go-to-collection="scrollToCollection" />
 ```
 
 # Collection component
@@ -80,7 +74,6 @@ import { Collection } from '@query-kit/vue';
 |postRequest|function|false|-| Function called just after querying server (permit to modify fetched items).
 |allowedCollectionTypes|array|false|['pagination']| Determine if collection is paginated or with infinite scroll. Allowed values are `pagination` and `infinite`. if both are given, user will be able to switch from one to the other.
 |displayCount|boolean|false|-| Display total items count that match query.
-|displayShortcuts|boolean|false|false| Display shortcuts (buttons for keyboard users)
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |requester|function or object|false|-| permit to override requester defined in global plugin configuration.
@@ -101,11 +94,6 @@ The `row-click` event is triggered on collection row click.
 The `export` event is triggered on export button click. The export button is displayed only if there is a given event listener. 
 ```JS
 <Collection /* ... */ @export="exportToExcel" />
-```
-### Go to filter
-The `go-to-filter` event is triggered when the user want to scroll to the filter (when use "go to filter" shortcut for keyboard users).
-```JS
-<Collection /* ... */ @go-to-filter="scrollToFilter" />
 ```
 
 # Search component
