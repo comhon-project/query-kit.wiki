@@ -56,6 +56,39 @@ example:
   ]
 }
 ```
+### Flattened items
+Your requester may return flattened items or items with nested objects.
+* flattened item : 
+```JS
+{
+  first_name: 'Jane', 
+  favorite_fruits: ['apple', 'orange'], 
+  'company.brand_name': 'awesome brand name', 
+  'company.headquarter.address': '5 street nowhere'
+}
+```
+* item with nested values : 
+```JS
+{
+  first_name: 'Jane', 
+  favorite_fruits: ['apple', 'orange'],
+  company: {
+    brand_name: 'awesome brand name', 
+    headquarter: {
+      address: '5 street nowhere'
+    }
+  }
+}
+```
+If your requester returns flattened items, you MUST specify the flatten property in your requester object.
+```JS
+const config = {
+  requester: {
+    request: async (data) => {...},
+    flattened: true,
+  }
+}
+```
 
 ## Schema loader
 |key|type|required
