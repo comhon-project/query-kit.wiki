@@ -5,7 +5,6 @@ The query builder component will permit to user to build its request by defining
 ```JS
 <script setup>
 import { ref } from "vue";
-import { Builder } from '@query-kit/vue';
 
 const filter = ref({});
 </script>
@@ -53,7 +52,6 @@ The collection component will display data fetched.
 ## Usage
 ```JS
 <script setup>
-import { Collection } from '@query-kit/vue';
 </script>
 
 <template>
@@ -102,7 +100,6 @@ The search component combine both previous components. That permit you to load t
 ## Usage
 ```JS
 <script setup>
-import { Search } from '@query-kit/vue';
 </script>
 
 <template>
