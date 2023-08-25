@@ -216,11 +216,11 @@ You can find all predefined inputs keyes [here](https://github.com/comhon-projec
 The default locale to use.
 
 ## Allowed operators
-|key|type|required|default
-|-|-|-|-
-|allowedOperators|string|false|en
+|key|type|required
+|-|-|-
+|allowedOperators|object|false
 
-The `allowedOperators` option permit to define which operators will be usable in the builder.
+The `allowedOperators` option permit to define which operators will be usable in the request builder.
 The default operators are : 
 ```JS
 {
