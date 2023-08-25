@@ -215,6 +215,59 @@ You can find all predefined inputs keyes [here](https://github.com/comhon-projec
 
 The default locale to use.
 
+## Allowed operators
+|key|type|required|default
+|-|-|-|-
+|allowedOperators|string|false|en
+
+The `allowedOperators` option permit to define which operators will be usable in the builder.
+The default operators are : 
+```JS
+{
+  condition: {
+    basic: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'like', 'not_like'],
+    enum: ['=', '<>', 'in', 'not_in'],
+    date: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
+    time: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
+    datetime: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
+    boolean: ['='],
+  },
+  group: ['and', 'or'],
+  relationship_condition: ['has', 'has_not'],
+}
+```
+The `basic` operators are operators usable in condition that has a type not referenced in previous list (like `integer`, `string` ...).
+You can override any operator list with your own, you can specify new types with their allowed operators too.
+
+Example: 
+```JS
+const config = {
+  allowedOperators: {
+    condition: {
+      string: ["=", "<>"],
+      datetime: ["=", "<>"],
+      array: ["=", "in"],
+      my_custom_type: ["like", "not_like"],
+    },
+    group: ['and'],
+  }
+}
+```
+Each values will completely replace the default one. 
+
+Note that `array` operators is a restriction of the contained type operators. 
+For example we have a property `favorite_fruits` that is an `array` of `string` : 
+```JS
+ {
+  id: 'favorite_fruits',
+  type: 'array',
+  children: {
+    type: 'string'
+  }
+}
+```
+According previous config, allowed operators for this property are the intersection of `array` operators and `string` operators : `['=']`
+
 ## Fallback locale
 |key|type|required|default
 |-|-|-|-
