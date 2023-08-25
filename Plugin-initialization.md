@@ -221,6 +221,7 @@ The default locale to use.
 |allowedOperators|object|false
 
 The `allowedOperators` option permit to define which operators will be usable in the request builder.
+
 The default operators are : 
 ```JS
 {
