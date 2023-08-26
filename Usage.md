@@ -21,8 +21,8 @@ const filter = ref({});
 |model|string|true|-| The model name
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
-|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
+|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedOperators|object|false|-| Restrict allowed operators that may be part of query.<br />More information [here](Usage#allowed-operators).
 |displayOperator|boolean or object|false|true| Display operators.
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
@@ -31,13 +31,103 @@ const filter = ref({});
 |id|string|false|-| The html element id.
 
 ### Computed scopes
-Build and inject filters in query.
-### Allowed scopes
-Restrict allowed scopes that may be part of query.
+Let's take an example to understand what a computed scope is. For example, we would like users to be able to search for others users by filtering them by first name, last name or email by typing a single text input. The computed scope are meant for that!
+
+A computed scope look like : 
+```JS
+{
+  id: "quick_search",
+  name: "quick search",          // only if you don't manage i18n
+  translation: (locale) => {...} // only if you manage i18n
+  type: "string",
+  useOperator: true,
+  computed: (value) => {...},
+}
+```
+|key|type|description
+|-|-|-
+|id|string| the unique identifier of computed scope
+|name|type|the scope name to display if you don't manage i18n
+|translation|function|function that must return the localized scope name according 'locale' parameter (if you manage i18n)
+|type|string|determine the input to display
+|useOperator|boolean|display or not operators
+|computed|function|function that must return a filter usable when request server (first parameter is the typed value, second is the chosen operator)
+
+Computed scope must be associated to a model when passing through props.
+
+Example:
+```JS
+<script setup>
+function computeQuickSearch(value, operator) {
+  return {
+    type: "group",
+    operator: "or",
+    filters: [
+      { property: "first_name", operator: 'like', value: value },
+      { property: "last_name", operator: 'like', value: value },
+      { property: "email", operator: 'like', value: value },
+    ],
+  };
+}
+</script>
+<template>
+  <Search 
+    :model="user" 
+    :computed-scopes="{
+      user: [
+        {
+          id: 'quick_search',
+          translation: (locale) => locale == 'fr' ? 'recherche rapide' : 'quick search',
+          type: 'string',
+          computed: computeQuickSearch,
+        },
+        ...
+      ],
+      organization: [...],
+    }"
+    ...
+  />
+</template>
+```
+
 ### Allowed properties
 Restrict allowed properties that may be part of query.
+```JS
+  <Search 
+    :model="user" 
+    :allowed-properties="{
+      user: ['last_name', 'birth_date'],
+      organization: ['company_name', 'address'],
+    }"
+    ...
+  />
+```
+### Allowed scopes
+Restrict allowed scopes that may be part of query.
+```JS
+  <Search 
+    :model="user" 
+    :allowed-properties="{
+      user: ['my_user_scope'],
+    }"
+    ...
+  />
+```
 ### Allowed operators
-Restrict allowed operators that may be part of query.
+Restrict allowed operators that may be part of query. This prop will override the plugin setting [allowedOperator](Plugin-initialization#allowed-operators)
+```JS
+  <Search 
+    :model="user" 
+    :allowed-properties="{
+      group: ['or'],
+      condition: ['=', '<>'],
+      relationship_condition: ['has'],
+      scope: ['=', '<>'],
+      string: ['=', '<>', 'like', 'not_like'],
+    }"
+    ...
+  />
+```
 
 ## Events
 ### Computed
@@ -113,8 +203,8 @@ The search component combine both previous components. That permit you to load t
 |model|string|true|-| The model name
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
-|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
+|allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedOperators|object|false|-| Restrict allowed operators that may be part of query.<br />More information [here](Usage#allowed-operators).
 |displayOperator|boolean or object|false|true| Display operators.
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
