@@ -131,7 +131,7 @@ Restrict allowed operators that may be part of query. This prop will override th
 
 ## Events
 ### Computed
-A `computed` event is triggered when user update query filter (the event is deferred according `deferred` props). The computed filter format may be different than the original filter. It is the computed filter that will be used when requesting sever. The computed filter is given to the event listener as first parameter.
+A `computed` event is triggered when user update query filter (the event is deferred according `deferred` props). The computed filter format may be different than the original filter. It is the computed filter that will be used when requesting server. The computed filter is given to the event listener as first parameter.
 ```JS
 <Builder @computed="(computedFilter) => handle(computedFilter)" />
 ```
