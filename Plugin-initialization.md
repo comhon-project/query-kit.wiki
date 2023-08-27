@@ -166,7 +166,7 @@ it will render the following icon:
 ```HTML
 <i class="fa fa-plus"></i>
 ```
-You can find all icons keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js)
+You can find all icons keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js)
 
 ## Classes
 |key|type|required
@@ -186,7 +186,7 @@ const config = {
   }
 }
 ```
-You can find all classes keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/ClassManager.js)
+You can find all classes keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/ClassManager.js)
 ## Inputs
 |key|type|required
 |-|-|-
@@ -195,8 +195,7 @@ You can find all classes keyes [here](https://github.com/comhon-project/query-ki
 You may define some custom input to use when rendering a filter. Basic properties filters have predefined inputs (like string, integer, date, enumerations...) but for more complex properties that have a very specific type, this is typically where you should use custom inputs. You can override existing basic inputs too.
 A custom input is a component that will permit user to type the wanted filter value with your own inputs. You can see an example of a boolean input filter [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/components/Common/BooleanInput.vue).
 
-To register the component, you will have to link it to a property type.  
-Example: 
+To register the component, you will have to link it to a property type. Example: 
 
 ```JS
 const config = {
@@ -206,7 +205,22 @@ const config = {
   }
 }
 ```
-You can find all predefined inputs keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/InputManager.js).
+You can find all predefined inputs keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/InputManager.js).
+
+By default when a filter is used with `in` or `not_in` operators, the filter component can be displayed several times.
+![in](https://github.com/comhon-project/query-kit/assets/14244177/e85393a5-16ed-4279-933e-5f95de8fd8e7)
+
+But you can define a custom component that manage directly these operators and it will be rendered only one time. It will have to output the correct value according operator (an array of possible values when used with `in` or `not_in`). To do so, you will have to specify that your component must be displayed only one time: 
+```JS
+const config = {
+  inputs: {
+    my_other_specific_type: {
+      component: 'my-other-specific-component',
+      unique: true,
+    },
+  }
+}
+```
 
 ## Default locale
 |key|type|required|default
