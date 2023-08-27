@@ -151,7 +151,7 @@ The component to use to display icon. It may be a simple HTML tag or vue compone
 
 The prop name where the icon value will be placed.
 
-### icons config example
+### Complete icons config example
 ```JS
 const config = {
   requester: /* ... */,
@@ -162,7 +162,7 @@ const config = {
   iconPropName: 'class',
 }
 ```
-it will render the following add icon: 
+it will render the following icon: 
 ```HTML
 <i class="fa fa-plus"></i>
 ```
