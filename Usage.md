@@ -194,11 +194,20 @@ const columns = [
       console.log("cell click", row[property]);
     },
   },
-  "company",
+  {
+    id: "company",
+    onCellClick: (row, property, event) => {
+      event.stopPropagation();
+      router.push(`/companies/${row[property].id}/overview`);
+    },
+  },
   "company.address",
-  "company.headquarter.address"
+  "company.headquarter.address",
+  "best_friend"
 ];
 ```
+#### Columns and relationship
+When a column contains a property that is a relationship (has_one or belongs_to), the column value will contain `unique_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person. As you can see in the previous example, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
 
 ## Events
 ### Row click
