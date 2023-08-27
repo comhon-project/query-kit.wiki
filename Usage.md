@@ -130,6 +130,17 @@ Restrict allowed operators that may be part of query. This prop will override th
 ```
 
 ### Display operator
+By default operators are displayed but you can define if you want to display operators or not. For example if you want to allow only operator `and` for group filters, there's no need to display the operator.
+
+You can simply disable all operators :
+```JS
+<Builder :display-operator="false" />
+```
+Or you can disable operators by filter type :
+```JS
+// disable only group operators
+<Builder :display-operator="{ group: false, condition: true, relationship_condition: true }" />
+```
 
 ## Events
 ### Computed
@@ -247,7 +258,7 @@ The search component combine both previous components. That permit you to load t
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
 |allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedOperators|object|false|-| Restrict allowed operators that may be part of query.<br />More information [here](Usage#allowed-operators).
-|displayOperator|boolean or object|false|true| Display operators.
+|displayOperator|boolean or object|false|true| Display operators. More information [here](Usage#display-operator).
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |manually|boolean|false|true| If true user must click on a button to request server with new filter. Otherwise the server is requested automatically after user update.
