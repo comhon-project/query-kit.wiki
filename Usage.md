@@ -200,7 +200,7 @@ const columns = [
     id: 'last_name',
     order: 'asc',
     label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
-    cellComponent: 'first-name-component',
+    cellComponent: 'last-name-component',
   },
   {
     id: "birth_date",
