@@ -192,10 +192,10 @@ You can find all classes keyes [here](https://github.com/comhon-project/query-ki
 |-|-|-
 |inputs|object|false
 
-You may define some custom input to filter your search. Basic properties filters has predefined inputs (like string, integer, date, enumerations...) but for more complex properties that have a very specific type, this is typically where you should use cunstom inputs. You can override existing basic inputs too.
-Custom inputs are components that will render the filter and that will return the filter value typed by the user.
-To register the component, you will have to link it to a property type.
+You may define some custom input to use when rendering a filter. Basic properties filters have predefined inputs (like string, integer, date, enumerations...) but for more complex properties that have a very specific type, this is typically where you should use custom inputs. You can override existing basic inputs too.
+A custom input is a component that will permit user to type the wanted filter value with your own inputs. You can see an example of a boolean input filter [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/components/Common/BooleanInput.vue).
 
+To register the component, you will have to link it to a property type.  
 Example: 
 
 ```JS
@@ -206,7 +206,7 @@ const config = {
   }
 }
 ```
-You can find all predefined inputs keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/InputManager.js)
+You can find all predefined inputs keyes [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/InputManager.js).
 
 ## Default locale
 |key|type|required|default
