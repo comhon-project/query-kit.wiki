@@ -222,13 +222,6 @@ const config = {
 }
 ```
 
-## Default locale
-|key|type|required|default
-|-|-|-|-
-|defaultLocale|string|false|en
-
-The default locale to use.
-
 ## Allowed operators
 |key|type|required
 |-|-|-
@@ -282,6 +275,13 @@ For example we have a property `favorite_fruits` that is an `array` of `string` 
 }
 ```
 According previous config, allowed operators for this property are the intersection of `array` operators and `string` operators : `['=']`
+
+## Default locale
+|key|type|required|default
+|-|-|-|-
+|defaultLocale|string|false|en
+
+The default locale to use.
 
 ## Fallback locale
 |key|type|required|default
