@@ -204,16 +204,17 @@ const columns = [
   },
   {
     id: "birth_date",
-    onCellClick: (row, property, event) => {
+    onCellClick: (value, row, property, event) => {
       event.stopPropagation();
-      console.log("cell click", row[property]);
+      console.log("cell click", value);
     },
   },
   {
     id: "company",
-    onCellClick: (row, property, event) => {
+    onCellClick: (value, row, property, event) => {
       event.stopPropagation();
-      router.push(`/companies/${row[property].id}/overview`);
+      router.push(`/companies/${value.id}/overview`);
+      // router.push(`/companies/${row[property+'.id']}/overview`); if flattened
     },
   },
   "company.address",
