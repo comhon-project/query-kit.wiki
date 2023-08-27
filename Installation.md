@@ -22,7 +22,7 @@ optimizeDeps: {
 ```
 
 # Theme
-If you want to use a predefined style, you must : 
+By default `query-kit` comes without any style, but if you don't want to define your own styles, you can use a predefined style. To do so, you must : 
 * install theme package
  ```
 > npm i @query-kit/themes
