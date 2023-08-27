@@ -196,6 +196,7 @@ const columns = [
   },
   "company",
   "company.address",
+  "company.headquarter.address"
 ];
 ```
 
