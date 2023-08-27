@@ -24,7 +24,7 @@ const filter = ref({});
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
 |allowedScopes|object|false|-| Restrict allowed scopes that may be part of query.<br />More information [here](Usage#allowed-scopes).
 |allowedOperators|object|false|-| Restrict allowed operators that may be part of query.<br />More information [here](Usage#allowed-operators).
-|displayOperator|boolean or object|false|true| Display operators.
+|displayOperator|boolean or object|false|true| Display operators. More information [here](Usage#display-operator).
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |deferred|number|false|1000| Time to wait after a user input to compute the query.
@@ -128,6 +128,8 @@ Restrict allowed operators that may be part of query. This prop will override th
     ...
   />
 ```
+
+### Display operator
 
 ## Events
 ### Computed
