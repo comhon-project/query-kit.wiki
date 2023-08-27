@@ -44,14 +44,14 @@ A computed scope look like :
   computed: (value) => {...},
 }
 ```
-|key|type|description
-|-|-|-
-|id|string| the unique identifier of computed scope
-|name|type|the scope name to display if you don't manage i18n
-|translation|function|function that must return the localized scope name according 'locale' parameter (if you manage i18n)
-|type|string|determine the input to display
-|useOperator|boolean|display or not operators
-|computed|function|function that must return a filter usable when request server (first parameter is the typed value, second is the chosen operator)
+|key|type|required|description
+|-|-|-|-
+|id|string|true| the unique identifier of computed scope
+|name|type|false|the scope name to display if you don't manage i18n
+|translation|function|false|function that must return the localized scope name according 'locale' parameter (if you manage i18n)
+|type|string|true|determine the input to display
+|useOperator|boolean|false|display or not operators
+|computed|function|false|function that must return a filter usable when request server (first parameter is the typed value, second is the chosen operator)
 
 Computed scope must be associated to a model when passing through props.
 
@@ -168,7 +168,36 @@ The collection component will display data fetched.
 |id|string|false|-| The html element id.
 
 ### Columns
-Columns to display in collection table.
+Columns to display in collection table. Each array element may be string (a property name) or an object that contain property name and others information. the property may be a property of the requested model or a property of nested objects.
+
+When element is an object it may contain following values:
+|key|type|required|description
+|-|-|-|-
+|id|string|true| the property identifier
+|label|string or function|true| By default column take the name of the targeted property, but you can set a specific column label. Use a function if you manage i18n (first parameter is the current locale)
+|order|string|false| possible values are `asc` or `desc`. If specified the column will be ordered according given value.
+|onCellClick|function|false| function called on cell click
+
+Example:
+```JS
+const columns = [
+  'first_name',
+  {
+    id: 'last_name',
+    order: 'asc',
+    label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
+  },
+  {
+    id: "birth_date",
+    onCellClick: (row, property, event) => {
+      event.stopPropagation();
+      console.log("cell click", row[property]);
+    },
+  },
+  "company",
+  "company.address",
+];
+```
 
 ## Events
 ### Row click
