@@ -174,7 +174,7 @@ You can find all icons keyes [here](https://github.com/comhon-project/query-kit/
 |classes|object|false
 
 By default rendered HTML elements will have some predefined classes, but you may override this classes names to define your own classes to use.  
-Note: if you don't use [predefined themes](Installation#theme). the default classes comes without any style. So you can customize them as you want.
+**Note:** if you don't use [predefined themes](Installation#theme). the default classes comes without any style. So you can customize them as you want.
 
 Example:
 ```JS
