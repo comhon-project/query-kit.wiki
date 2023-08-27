@@ -189,6 +189,7 @@ When element is an object it may contain following values:
 |id|string|true| the property identifier
 |label|string or function|true| By default column take the name of the targeted property, but you can set a specific column label. Use a function if you manage i18n (first parameter is the current locale)
 |order|string|false| possible values are `asc` or `desc`. If specified the column will be ordered according given value.
+|cellComponent|string or object|false| the component that will display cell value
 |onCellClick|function|false| function called on cell click
 
 Example:
@@ -199,6 +200,7 @@ const columns = [
     id: 'last_name',
     order: 'asc',
     label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
+    cellComponent: 'first-name-component',
   },
   {
     id: "birth_date",
