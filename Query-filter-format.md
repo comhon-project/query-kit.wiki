@@ -108,7 +108,7 @@ A filter is removable by default but you can make it not removable by user.
 }
 ```
 
-#Example
+# Example
 ```JS
 <script setup>
 import { ref } from "vue";
