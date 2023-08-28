@@ -108,6 +108,9 @@ A filter is removable by default but you can make it not removable by user.
 }
 ```
 
+# Allowed operators
+All allowed operators are listed [here](Plugin-initialization#allowed-operators).
+
 # Example
 ```JS
 <script setup>
