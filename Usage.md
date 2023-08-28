@@ -17,7 +17,7 @@ const filter = ref({});
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
-|modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.
+|modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.<br/> more informations on filter format [here](Query-filter-format)
 |model|string|true|-| The model name
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
