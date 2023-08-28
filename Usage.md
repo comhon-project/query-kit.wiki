@@ -17,7 +17,7 @@ const filter = ref({});
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
-|modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.<br/> more informations on filter format [here](Query-filter-format)
+|modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.<br/>More information on filter format [here](Query-filter-format).
 |model|string|true|-| The model name
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
@@ -267,7 +267,7 @@ The search component combine both previous components. That permit you to load t
 |manually|boolean|false|true| If true user must click on a button to request server with new filter. Otherwise the server is requested automatically after user update.
 |deferred|number|false|1000| Time to wait after a user input to request server (only if manually is false).
 |columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
-|filter|object|false|-| The filter to apply when requesting server.
+|filter|object|false|-| The filter to apply when requesting server.<br/>More information on filter format [here](Query-filter-format).
 |directQuery|boolean|false|true| Request server and display results when component is mounted.
 |limit|integer|true|-| The count limit of fetched items
 |offset|string|false|0| The offset of items to fetch
