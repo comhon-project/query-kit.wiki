@@ -20,8 +20,8 @@ A group filter contains at least an operator. It may contains filters. Each filt
   operator: 'or',
   filters: [
     {
-      type: 'condition'
-      property: last_name,
+      type: 'condition',
+      property: 'last_name',
       operator: '=',
       value: 'Doe'
     },
@@ -42,12 +42,13 @@ A condition filter contains at least a property and an operator. It may contains
   property: 'company',
   operator: 'has',
   filter: {
-    type: 'condition'
+    type: 'condition',
     property: 'brand_name',
     operator: '=',
     value: 'Doe'
   }
 }
+```
 
 # Scope
 A scope is like a condition but is not related to a property. It contains at least an id. It may contains a value and an operator. The scope might be defined on the model schema or in the [computed scopes](Usage#computed-scopes)
@@ -57,16 +58,17 @@ A scope is like a condition but is not related to a property. It contains at lea
   operator: 'or',
   filters: [
     {
-      type: 'scope'
+      type: 'scope',
       id: 'my_scope_without_value',
     },
     {
-      type: 'scope'
+      type: 'scope',
       id: 'my_scope_with_value_without_operator',
     },
     {
-      type: 'scope'
+      type: 'scope',
       id: 'my_scope_with_value_with_operator',
     },
   ]
 }
+```
