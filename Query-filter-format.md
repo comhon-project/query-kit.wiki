@@ -72,3 +72,68 @@ A scope is like a condition but is not related to a property. It contains at lea
   ]
 }
 ```
+
+# Interactions
+## Visible
+A filter is visible by default but you can make it not visible by user.
+```JS
+{
+  type: 'condition',
+  property: 'last_name',
+  operator: '=',
+  value: 'Doe',
+  visible: false,
+}
+```
+## Editable
+A filter is editable by default but you can make it not editable by user.
+```JS
+{
+  type: 'condition',
+  property: 'last_name',
+  operator: '=',
+  value: 'Doe',
+  editable: false,
+}
+```
+## Removable
+A filter is removable by default but you can make it not removable by user.
+```JS
+{
+  type: 'condition',
+  property: 'last_name',
+  operator: '=',
+  value: 'Doe',
+  removable: false,
+}
+```
+
+#Example
+```JS
+<script setup>
+import { ref } from "vue";
+
+const filter = ref({
+  type: 'group',
+  operator: 'and',
+  filters: [
+    {
+      type: 'condition',
+      property: 'last_name',
+      operator: '=',
+    },
+    {
+      type: 'condition',
+      property: 'birth_date',
+      operator: '>',
+      value: '2001-12-12'
+    }
+  ]
+});
+</script>
+
+<template>
+  <Builder model="user" v-model="filter"/>
+</template>
+```
+The builder will appear with an empty condition on last_name and with a filled condition on birth_date.
