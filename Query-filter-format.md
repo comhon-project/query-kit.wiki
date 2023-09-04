@@ -64,10 +64,13 @@ A scope is like a condition but is not related to a property. It contains at lea
     {
       type: 'scope',
       id: 'my_scope_with_value_without_operator',
+      value: 'a_value',
     },
     {
       type: 'scope',
       id: 'my_scope_with_value_with_operator',
+      value: 'a_value',
+      operator: '=',
     },
   ]
 }
