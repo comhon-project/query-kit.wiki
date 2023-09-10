@@ -336,7 +336,7 @@ const config = {
 ```
 Of course, translations should be retrieved from server.
 
-You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/en.js).
+You can find an example of a translation schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/en.js).
 
 ## render HTML
 |key|type|required|default
