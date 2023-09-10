@@ -286,5 +286,4 @@ More details [here](Usage#export).
 ### Computed
 More details [here](Usage#computed).
 ### Updated
-The `updated` event is triggered when query filter is modified.
-* The new filter is injected as first parameter.
+The `updated` event is triggered when query filter is modified. The new filter is injected as first parameter.
