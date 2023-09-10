@@ -107,7 +107,7 @@ Restrict allowed scopes that may be part of query.
 ```JS
   <Search 
     :model="user" 
-    :allowed-properties="{
+    :allowed-scopes="{
       user: ['my_user_scope'],
     }"
     ...
@@ -118,12 +118,13 @@ Restrict allowed operators that may be part of query. This prop will override th
 ```JS
   <Search 
     :model="user" 
-    :allowed-properties="{
+    :allowed-operators="{
       group: ['or'],
-      condition: ['=', '<>'],
       relationship_condition: ['has'],
-      scope: ['=', '<>'],
-      string: ['=', '<>', 'like', 'not_like'],
+      condition: {
+        basic: ['=', '<>'],
+        string: ['=', '<>', 'like', 'not_like'],
+      },
     }"
     ...
   />
