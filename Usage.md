@@ -182,15 +182,15 @@ The collection component will display data fetched.
 |id|string|false|-| The html element id.
 
 ### Columns
-Columns to display in collection table. Each array element may be string (a property name) or an object that contain property name and others information. the property may be a property of the requested model or a property of nested objects.
+Columns to display in collection table. Each array element may be string (a property name) or an object that contains some information.
 
 When element is an object it may contain following values:
 |key|type|required|description
 |-|-|-|-
-|id|string|true| the property identifier
+|id|string|false| A property identifier. The property may be a property of the requested model or a property of nested objects.
 |label|string or function|false| By default column take the name of the targeted property, but you can set a specific column label. Use a function if you manage i18n (first parameter is the current locale)
 |order|string|false| possible values are `asc` or `desc`. If specified the column will be ordered according given value.
-|cellComponent|string or object|false| the component that will display cell value
+|renderer|string, object or function|false| The renderer that will display cell value. it might be a component or a callback.
 |onCellClick|function|false| function called on cell click
 
 Example:
@@ -201,7 +201,7 @@ const columns = [
     id: 'last_name',
     order: 'asc',
     label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
-    cellComponent: 'last-name-component',
+    renderer: 'last-name-component',
   },
   {
     id: "birth_date",
@@ -220,7 +220,11 @@ const columns = [
   },
   "company.address",
   "company.headquarter.address",
-  "best_friend"
+  "best_friend",
+  {
+    label: 'full name',
+    renderer: (cellValue, rowValue, property) => rowValue.last_name + rowValue.first_name,
+  },
 ];
 ```
 #### Columns and relationships
