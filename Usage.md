@@ -223,8 +223,8 @@ const columns = [
   "best_friend"
 ];
 ```
-#### Columns and relationship
-When a column contains a property that is a relationship (has_one or belongs_to), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). As you can see in the previous example, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
+#### Columns and relationships
+When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). As you can see in the previous example, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
 
 ## Events
 ### Row click
