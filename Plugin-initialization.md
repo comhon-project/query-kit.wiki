@@ -111,7 +111,9 @@ const schemaLoader = async (modelName) => {
       {id: 'last_name', type: 'string'},
       {id: 'birth_date', type: 'date'},
     ],
-    search: ['first_name', 'last_name']
+    search: {
+      properties: ['first_name', 'last_name']
+    }
   }
 }
 const config = {
@@ -120,6 +122,8 @@ const config = {
 ```
 Of course, shemas should be retrieved from server.
 In the previous example we can see that the `user` model has 4 properties but only 2 are filtrable.
+
+You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/schema.js)
 
 ## Icons
 ### Icons
@@ -233,12 +237,15 @@ The default operators are :
 ```JS
 {
   condition: {
-    basic: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'like', 'not_like'],
-    enum: ['=', '<>', 'in', 'not_in'],
-    date: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
-    time: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
-    datetime: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in'],
-    boolean: ['='],
+    basic: [
+      '=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'like', 'not_like', 
+      'begins_with', 'doesnt_begin_with', 'ends_with', 'doesnt_end_with', 'null', 'not_null',
+    ],
+    enum: ['=', '<>', 'in', 'not_in', 'null', 'not_null'],
+    date: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'null', 'not_null'],
+    time: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'null', 'not_null'],
+    datetime: ['=', '<>', '<', '<=', '>', '>=', 'in', 'not_in', 'null', 'not_null'],
+    boolean: ['=', 'null', 'not_null'],
   },
   group: ['and', 'or'],
   relationship_condition: ['has', 'has_not'],
@@ -328,6 +335,8 @@ const config = {
 }
 ```
 Of course, translations should be retrieved from server.
+
+You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/en.js)
 
 ## render HTML
 |key|type|required|default
