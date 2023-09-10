@@ -234,8 +234,10 @@ const config = {
 You may define some components to render values in the collection. Each component must be associated to a type.
 ```JS
 const config = {
-  integer: CellIntegerComponent,
-  string: CellStringComponent,
+  cellRenderers: {
+    integer: CellIntegerComponent,
+    string: CellStringComponent,
+  }
 }
 ```
 
