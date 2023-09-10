@@ -283,3 +283,8 @@ The search component combine both previous components. That permit you to load t
 More details [here](Usage#row-click).
 ### Export
 More details [here](Usage#export).
+### Computed
+More details [here](Usage#computed).
+### Updated
+The `updated` event is triggered when query filter is modified.
+* The new filter is injected as first parameter.
