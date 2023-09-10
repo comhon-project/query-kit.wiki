@@ -231,12 +231,12 @@ const config = {
 |-|-|-
 |cellRenderers|object|false
 
-You may define some components to render values in the collection. Each component must be associated to a type.
+You may define some callback or components to render values in the collection. Each callback or component must be associated to a type.
 ```JS
 const config = {
   cellRenderers: {
     integer: CellIntegerComponent,
-    string: CellStringComponent,
+    string: (cellValue, rowValue, property) => cellValue + ' suffix',
   }
 }
 ```
