@@ -123,7 +123,7 @@ const config = {
 Of course, shemas should be retrieved from server.
 In the previous example we can see that the `user` model has 4 properties but only 2 are filtrable.
 
-You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/schema.js)
+You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/schema.js).
 
 ## Icons
 ### Icons
@@ -170,7 +170,7 @@ it will render the following icon:
 ```HTML
 <i class="fa fa-plus"></i>
 ```
-You can find all icons keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js)
+You can find all icons keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js).
 
 ## Classes
 |key|type|required
@@ -190,7 +190,7 @@ const config = {
   }
 }
 ```
-You can find all classes keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/ClassManager.js)
+You can find all classes keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/ClassManager.js).
 ## Inputs
 |key|type|required
 |-|-|-
@@ -336,7 +336,7 @@ const config = {
 ```
 Of course, translations should be retrieved from server.
 
-You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/en.js)
+You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/en.js).
 
 ## render HTML
 |key|type|required|default
