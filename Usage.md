@@ -176,6 +176,7 @@ The collection component will display data fetched.
 |postRequest|function|false|-| Function called just after querying server (permit to modify fetched items).
 |allowedCollectionTypes|array|false|['pagination']| Determine if collection is paginated or with infinite scroll. Allowed values are `pagination` and `infinite`. if both are given, user will be able to switch from one to the other.
 |displayCount|boolean|false|-| Display total items count that match query.
+|editColumns|boolean|false|-| Allows users to define the columns they want to display.
 |userTimezone|string|false|UTC| Display time in given timezone and time inputs are considered in given timezone.
 |requestTimezone|string|false|UTC| Timezone to use when requesting server.
 |requester|function or object|false|-| permit to override requester defined in global plugin configuration.
@@ -280,6 +281,7 @@ The search component combine both previous components. That permit you to load t
 |postRequest|function|false|-| Function called just after querying server (permit to modify fetched items).
 |allowedCollectionTypes|array|false|['pagination']| Determine if collection is paginated or with infinite scroll. Allowed values are `pagination` and `infinite`. if both are given, user will be able to switch from one to the other.
 |displayCount|boolean|false|-| Display total items count that match query.
+|editColumns|boolean|false|-| Allows users to define the columns they want to display.
 |requester|function or object|false|-| permit to override requester defined in global plugin configuration.
 
 ## Events
