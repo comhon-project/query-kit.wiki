@@ -170,7 +170,7 @@ const config = {
 ```
 it will render the following icon: 
 ```HTML
-<i class="fa fa-plus"></i>
+<i class="fa-solid fa-plus"></i>
 ```
 
 ## Classes
