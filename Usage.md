@@ -203,7 +203,7 @@ const columns = [
 When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). When using relationship column, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
 
 ### Custom columns
-each key must be a column id and each value an object that describe what you want to customize for the column. A custom column may be associated to a model property or not. If custom column is associated to a model property, column header label and cell renderer are optional, they are determined automatically, but you may override them as you want.
+Custom columns permit to customize columns header and cells. Each key must be a column id and each value an object that describe what you want to customize for the column. A custom column may be associated to a model property or not. If custom column is associated to a model property, column header label and cell renderer are determined automatically, but you may override them as you want.
 |key|type|required|description
 |-|-|-|-
 |open|boolean|false| If the column is NOT associated to a property, you must set this attribute to `true`.
