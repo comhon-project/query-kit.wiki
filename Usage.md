@@ -168,6 +168,7 @@ The collection component will display data fetched.
 |-|-|-|-|-
 |model|string|true|-| The model name
 |columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
+|customColumns|object|false|-| permit to customize collection headers and cells rendering.<br />More information [here](Usage#custom-columns).
 |filter|object|false|-| The filter to apply when requesting server.
 |directQuery|boolean|true|-| Request server and display results when component is mounted.
 |limit|integer|true|-| The count limit of fetched items
@@ -183,54 +184,61 @@ The collection component will display data fetched.
 |id|string|false|-| The html element id.
 
 ### Columns
-Columns to display in collection table. Each array element may be string (a property name) or an object that contains some information.
-
-When element is an object it may contain following values:
-|key|type|required|description
-|-|-|-|-
-|id|string|false| A property identifier. The property may be a property of the requested model or a property of nested objects.
-|label|string or function|false| By default column take the name of the targeted property, but you can set a specific column label. Use a function if you manage i18n (first parameter is the current locale)
-|order|string|false| possible values are `asc` or `desc`. If specified the column will be ordered according given value.
-|renderer|string, object or function|false| The renderer that will display cell value. it might be a component or a callback.
-|onCellClick|function|false| function called on cell click
+Columns to display in collection table. Each value must be a unique identifier for the current collection. Each value may be a property (a property of the requested model or a property of nested objects) and/or a custom column identifier. If the column is a property, column header label and cell renderer are determined automatically, but you may override them as you want with custom columns.
 
 Example:
 ```JS
 const columns = [
   'first_name',
-  {
-    id: 'last_name',
-    order: 'asc',
+  'age',
+  'company',
+  'company.address',
+  'company.headquarter.address',
+  'friend',
+  'my_custom_column_one', // MUST be defined in custom columns
+  'my_custom_column_two', // MUST be defined in custom columns
+];
+```
+#### Columns and relationships
+When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). When using relationship column, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
+
+### Custom columns
+each key must be a column id and each value an object that describe what you want to customize for the column. A custom column may be associated to a model property or not. If custom column is associated to a model property, column header label and cell renderer are optional, they are determined automatically, but you may override them as you want.
+|key|type|required|description
+|-|-|-|-
+|open|boolean|false| If the column is NOT associated to a property, you must set this attribute to `true`.
+|label|string or function|false| The column header label. You can use a function if you want to manage i18n (first parameter is the current locale)
+|renderer|string, object or function|false| The renderer that will display cell value. it might be a component or a callback.
+|onCellClick|function|false| function called on cell click.
+
+Example:
+```JS
+const customColumns = [
+  first_name: {
     label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
-    renderer: 'last-name-component',
+    renderer: 'first-name-component',
   },
-  {
-    id: "birth_date",
-    onCellClick: (value, row, property, event) => {
-      event.stopPropagation();
-      console.log("cell click", value);
-    },
-  },
-  {
+  company: {
     id: "company",
     onCellClick: (value, row, property, event) => {
       event.stopPropagation();
       router.push(`/companies/${value.id}/overview`);
-      // router.push(`/companies/${row[property+'.id']}/overview`); if flattened
+      // if flattened
+      // router.push(`/companies/${row[property+'.id']}/overview`);
     },
   },
-  "company.address",
-  "company.headquarter.address",
-  "best_friend",
-  {
-    label: 'full name',
+  my_custom_column_one: {
+    open: true, // required !
+    label: custom column one',
     renderer: (cellValue, rowValue, property) => rowValue.last_name + rowValue.first_name,
+  },
+  my_custom_column_two: {
+    open: true, // required !
+    label: (locale) => locale == 'fr' ? 'custom colonne deux' : 'custom column two',
+    renderer: (cellValue, rowValue, property) => rowValue.weight + ' kg',
   },
 ];
 ```
-#### Columns and relationships
-When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). As you can see in the previous example, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
-
 ## Events
 ### Row click
 The `row-click` event is triggered on collection row click.
@@ -273,6 +281,7 @@ The search component combine both previous components. That permit you to load t
 |manually|boolean|false|true| If true user must click on a button to request server with new filter. Otherwise the server is requested automatically after user update.
 |deferred|number|false|1000| Time to wait after a user input to request server (only if manually is false).
 |columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
+|customColumns|object|false|-| permit to customize collection headers and cells rendering.<br />More information [here](Usage#custom-columns).
 |filter|object|false|-| The filter to apply when requesting server.<br/>More information on filter format [here](Query-filter-format).
 |directQuery|boolean|false|true| Request server and display results when component is mounted.
 |limit|integer|true|-| The count limit of fetched items
