@@ -230,17 +230,32 @@ const config = {
 ## Cell renderers
 |key|type|required
 |-|-|-
-|cellRenderers|object|false
+|cellTypeRenderers|object|false
 
 You may define some callbacks or components to render values in the collection. Each callback or component must be associated to a type.
 ```JS
 const config = {
-  cellRenderers: {
+  cellTypeRenderers: {
     integer: CellIntegerComponent,
-    string: (cellValue, rowValue, property) => cellValue + ' suffix',
+    string: (cellValue, rowValue, property) => cellValue + ' suffix_int',
   }
 }
 ```
+|key|type|required
+|-|-|-
+|cellPropertyRenderers|object|false
+
+You may define some callbacks or components to render values in the collection. Each callback or component must be associated to a model property.
+```JS
+const config = {
+  cellPropertyRenderers: {
+    user: {
+      weight: (cellValue, rowValue, property) => cellValue + " suffix_weight",
+    },
+  }
+}
+```
+The property renderers have a higher priority than type renderers.
 
 ## Allowed operators
 |key|type|required
