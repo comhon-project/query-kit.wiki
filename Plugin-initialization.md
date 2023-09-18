@@ -131,36 +131,38 @@ You can find an example of a schema that describe a `user` [here](https://github
 |-|-|-
 |icons|object|false
 
-You may register some icons that will be used to display some contents, typically some buttons will use icons if you define them. Each key is the context where icon will be used, each value permit to determine witch icon to display.
+You may register some icons that will be used to display some contents, typically some buttons will use icons. There are some icons that are already defined by default but you can override them if you want to. If an icon is not defined (or null), the associated text will be displayed instead of the icon. You can find all icons keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js).
 
-Example:
+Each key is the context where icon will be used, each value permit to determine witch icon to display. Example:
 ```JS
 const iconList = {
-  add: 'fa fa-plus',
-  delete: 'fa fa-minus',
+  add: 'fa-solid fa-plus', // will use default component and default prop name
+  delete: { icon: "fa-solid fa-minus" }, // will use default component
+  reset: { icon: "fa-solid fa-rotate-left", component: "Icon" }, // everything is defined
+  previous: { icon: "fa-solid fa-previous", fade:"" }, // you may add some extra props
 }
 ```
 
 ### Icon component
 |key|type|required|default
 |-|-|-|-
-|iconComponent|object|false|i
+|iconComponent|string or object|false|i
 
-The component to use to display icon. It may be a simple HTML tag or vue component.
+The default component to use to display icon when component  is not directly defined on icon. It may be a simple HTML tag or vue component.
 
 ### Icon prop name
 |key|type|required|default
 |-|-|-|-
-|iconPropName|object|false|class
+|iconPropName|string or object|false|class
 
-The prop name where the icon value will be placed.
+The default prop name where the icon value will be placed (only if defined icon is a simple string).
 
 ### Complete icons config example
 ```JS
 const config = {
   requester: /* ... */,
   icons: {
-    add: 'fa fa-plus',
+    add: 'fa-solid fa-plus',
   },
   iconComponent: 'i',
   iconPropName: 'class',
@@ -170,7 +172,6 @@ it will render the following icon:
 ```HTML
 <i class="fa fa-plus"></i>
 ```
-You can find all icons keys [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/core/IconManager.js).
 
 ## Classes
 |key|type|required
