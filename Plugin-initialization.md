@@ -51,7 +51,7 @@ example:
   count: 245,
   collection: [
     {id:25, first_name: 'Jane'},
-    {id:25, first_name: 'John'},
+    {id:26, first_name: 'John'},
     /* ... */
   ]
 }
