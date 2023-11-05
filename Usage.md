@@ -229,7 +229,7 @@ const customColumns = [
   },
   my_custom_column_one: {
     open: true, // required !
-    label: custom column one',
+    label: 'custom column one',
     renderer: (cellValue, rowValue, property) => rowValue.last_name + rowValue.first_name,
   },
   my_custom_column_two: {
