@@ -95,7 +95,7 @@ const config = {
 |-|-|-
 |schemaLoader|function or object|true
 
-The schema loader that will load you models structure. If config is an object, it MUST contain `load` property that contain a value of type function.
+The schema loader that will load your models structure. If config is an object, it MUST contain `load` property that contain a value of type function.
 The load function MUST return a promise that contains the model structure. the first parameter is the model name.
 
 Example : 
@@ -153,7 +153,7 @@ The default component to use to display icon when component  is not directly def
 ### Icon prop name
 |key|type|required|default
 |-|-|-|-
-|iconPropName|string or object|false|class
+|iconPropName|string|false|class
 
 The default prop name where the icon value will be placed (only if defined icon is a simple string).
 
