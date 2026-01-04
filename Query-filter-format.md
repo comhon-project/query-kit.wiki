@@ -133,7 +133,7 @@ const filter = ref({
 </script>
 
 <template>
-  <Builder entity="user" v-model="filter"/>
+  <QkitBuilder entity="user" v-model="filter"/>
 </template>
 ```
 The builder will appear with an empty condition on last_name and with a filled condition on birth_date.
