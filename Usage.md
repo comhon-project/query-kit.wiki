@@ -10,7 +10,7 @@ const filter = ref({});
 </script>
 
 <template>
-  <Builder model="user" v-model="filter"/>
+  <QkitBuilder entity="user" v-model="filter"/>
 </template>
 ```
 
@@ -18,7 +18,7 @@ const filter = ref({});
 |key|type|required|default|description
 |-|-|-|-|-
 |modelValue|object|true|-| The query to build (use `v-model`). Given object will be updated when user will make changes.<br/>More information on filter format [here](Query-filter-format).
-|model|string|true|-| The model name
+|entity|string|true|-| The entity id (user, company, post...)
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
@@ -33,32 +33,31 @@ const filter = ref({});
 ### Computed scopes
 Let's take an example to understand what a computed scope is. For example, we would like users to be able to search for others users by filtering them by first name, last name or email by typing a single text input. The computed scope are meant for that!
 
-A computed scope look like : 
+A computed scope look like :
 ```JS
 {
   id: "quick_search",
   name: "quick search",          // only if you don't manage i18n
   translation: (locale) => {...} // only if you manage i18n
-  type: "string",
-  useOperator: true,
-  computed: (value) => {...},
+  parameters: [{ id: 'value', name: 'value', type: 'string' }],
+  computed: (parameters) => {...},
 }
 ```
 |key|type|required|description
 |-|-|-|-
 |id|string|true| the unique identifier of computed scope
-|name|type|false|the scope name to display if you don't manage i18n
+|name|string|false|the scope name to display if you don't manage i18n
 |translation|function|false|function that must return the localized scope name according 'locale' parameter (if you manage i18n)
-|type|string|true|determine the input to display
-|useOperator|boolean|false|display or not operators
-|computed|function|false|function that must return a filter usable when request server (first parameter is the typed value, second is the chosen operator)
+|parameters|array|false|array of parameter objects with `id`, `name` and `type` (string, integer, datetime...)
+|computed|function|false|function that must return a filter usable when request server (first parameter is the array of parameters values)
 
-Computed scope must be associated to a model when passing through props.
+Computed scope must be associated to an entity when passing through props.
 
 Example:
 ```JS
 <script setup>
-function computeQuickSearch(value, operator) {
+function computeQuickSearch(parameters) {
+  const value = parameters[0];
   return {
     type: "group",
     operator: "or",
@@ -71,14 +70,14 @@ function computeQuickSearch(value, operator) {
 }
 </script>
 <template>
-  <Search 
-    :model="user" 
+  <QkitSearch
+    entity="user"
     :computed-scopes="{
       user: [
         {
           id: 'quick_search',
           translation: (locale) => locale == 'fr' ? 'recherche rapide' : 'quick search',
-          type: 'string',
+          parameters: [{ id: 'value', name: 'value', type: 'string' }],
           computed: computeQuickSearch,
         },
         ...
@@ -93,8 +92,8 @@ function computeQuickSearch(value, operator) {
 ### Allowed properties
 Restrict allowed properties that may be part of query.
 ```JS
-  <Search 
-    :model="user" 
+  <QkitSearch
+    entity="user" 
     :allowed-properties="{
       user: ['last_name', 'birth_date'],
       organization: ['company_name', 'address'],
@@ -105,8 +104,8 @@ Restrict allowed properties that may be part of query.
 ### Allowed scopes
 Restrict allowed scopes that may be part of query.
 ```JS
-  <Search 
-    :model="user" 
+  <QkitSearch
+    entity="user" 
     :allowed-scopes="{
       user: ['my_user_scope'],
     }"
@@ -116,8 +115,8 @@ Restrict allowed scopes that may be part of query.
 ### Allowed operators
 Restrict allowed operators that may be part of query. This prop will override the plugin setting [allowedOperator](Plugin-initialization#allowed-operators)
 ```JS
-  <Search 
-    :model="user" 
+  <QkitSearch
+    entity="user" 
     :allowed-operators="{
       group: ['or'],
       relationship_condition: ['has'],
@@ -135,19 +134,19 @@ By default operators are displayed but you can define if you want to display ope
 
 You can simply disable all operators :
 ```JS
-<Builder :display-operator="false" />
+<QkitBuilder :display-operator="false" />
 ```
 Or you can disable operators by filter type :
 ```JS
 // disable only group operators
-<Builder :display-operator="{ group: false, condition: true, relationship_condition: true }" />
+<QkitBuilder :display-operator="{ group: false, condition: true, relationship_condition: true }" />
 ```
 
 ## Events
 ### Computed
 A `computed` event is triggered when user update query filter (the event is deferred according `deferred` props). The computed filter format may be different than the original filter. It is the computed filter that will be used when requesting server. The computed filter is given to the event listener as first parameter.
 ```JS
-<Builder @computed="(computedFilter) => handle(computedFilter)" />
+<QkitBuilder @computed="(computedFilter) => handle(computedFilter)" />
 ```
 
 # Collection component
@@ -159,20 +158,21 @@ The collection component will display data fetched.
 </script>
 
 <template>
-  <Collection model="user" :columns="['first_name', 'last_name']" :limit="20" :direct-query="true"/>
+  <QkitCollection entity="user" :columns="['first_name', 'last_name']" :limit="20" :direct-query="true"/>
 </template>
 ```
 
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
-|model|string|true|-| The model name
+|entity|string|true|-| The entity id (user, company, post...)
 |columns|array|true|-| Columns to display in collection table.<br />More information [here](Usage#columns).
 |customColumns|object|false|-| permit to customize collection headers and cells rendering.<br />More information [here](Usage#custom-columns).
 |filter|object|false|-| The filter to apply when requesting server.
 |directQuery|boolean|true|-| Request server and display results when component is mounted.
-|limit|integer|true|-| The count limit of fetched items
-|offset|string|false|0| The offset of items to fetch
+|limit|number|true|-| The count limit of fetched items
+|offset|number|false|0| The offset of items to fetch
+|orderBy|array|false|-| Array of column ids (strings) or order objects `{ column: string, order: 'asc'\|'desc' }` (e.g. `['name']` or `[{ column: 'created_at', order: 'desc' }]`)
 |quickSort|boolean|false|true| Display quick sort (permit to sort results when click on collection column header).
 |postRequest|function|false|-| Function called just after querying server (permit to modify fetched items).
 |allowedCollectionTypes|array|false|['pagination']| Determine if collection is paginated or with infinite scroll. Allowed values are `pagination` and `infinite`. if both are given, user will be able to switch from one to the other.
@@ -184,7 +184,7 @@ The collection component will display data fetched.
 |id|string|false|-| The html element id.
 
 ### Columns
-Columns to display in collection table. Each value must be a unique identifier for the current collection. Each value may be a property (a property of the requested model or a property of nested objects) and/or a custom column identifier. If the column is a property, column header label and cell renderer are determined automatically, but you may override them as you want with custom columns.
+Columns to display in collection table. Each value must be a unique identifier for the current collection. Each value may be a property (a property of the requested entity or a property of nested objects) and/or a custom column identifier. If the column is a property, column header label and cell renderer are determined automatically, but you may override them as you want with custom columns.
 
 Example:
 ```JS
@@ -200,10 +200,10 @@ const columns = [
 ];
 ```
 #### Columns and relationships
-When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding model. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). When using relationship column, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
+When a column contains a property that is a relationship (`has_one` or `belongs_to`), the column value will contain `primary_identifiers` of the corresponding entity. for example in previous example, The `company` column would contain the brand name of the company and the `friend` column would contain first name and last name of the person (if there are no `primary_identifiers` defined, the `id` will be displayed). When using relationship column, the item id is fetched from the server too, so it is very convenient to route user on a specific resource.
 
 ### Custom columns
-Custom columns permit to customize columns header and cells. Each key must be a column id and each value an object that describe what you want to customize for the column. A custom column may be associated to a model property or not. If custom column is associated to a model property, column header label and cell renderer are determined automatically, but you may override them as you want.
+Custom columns permit to customize columns header and cells. Each key must be a column id and each value an object that describe what you want to customize for the column. A custom column may be associated to an entity property or not. If custom column is associated to an entity property, column header label and cell renderer are determined automatically, but you may override them as you want.
 |key|type|required|description
 |-|-|-|-
 |open|boolean|false| If the column is NOT associated to a property, you must set this attribute to `true`.
@@ -213,7 +213,7 @@ Custom columns permit to customize columns header and cells. Each key must be a 
 
 Example:
 ```JS
-const customColumns = [
+const customColumns = {
   first_name: {
     label: (locale) => locale == 'fr' ? 'nom génial' : 'awesome name',
     renderer: 'first-name-component',
@@ -237,7 +237,7 @@ const customColumns = [
     label: (locale) => locale == 'fr' ? 'custom colonne deux' : 'custom column two',
     renderer: (cellValue, rowValue, property) => rowValue.weight + ' kg',
   },
-];
+};
 ```
 ## Events
 ### Row click
@@ -245,12 +245,12 @@ The `row-click` event is triggered on collection row click.
 * The current row item is injected as first parameter.
 * The html event is injected as second parameter.
 ```JS
-<Collection /* ... */ @row-click="(item, e) => handleRowClick(item, e)" />
+<QkitCollection /* ... */ @row-click="(item, e) => handleRowClick(item, e)" />
 ```
 ### Export
 The `export` event is triggered on export button click. The export button is displayed only if there is a given event listener. 
 ```JS
-<Collection /* ... */ @export="exportToExcel" />
+<QkitCollection /* ... */ @export="exportToExcel" />
 ```
 
 # Search component
@@ -262,14 +262,14 @@ The search component combine both previous components. That permit you to load t
 </script>
 
 <template>
-  <Search model="user" :columns="['first_name', 'last_name']" :limit="20"/>
+  <QkitSearch entity="user" :columns="['first_name', 'last_name']" :limit="20"/>
 </template>
 ```
 
 ## Props
 |key|type|required|default|description
 |-|-|-|-|-
-|model|string|true|-| The model name
+|entity|string|true|-| The entity id (user, company, post...)
 |allowReset|boolean|false|true| Display a button to permit user to reset query to original state.
 |computedScopes|object|false|-| Build and inject filters in query.<br />More information [here](Usage#computed-scopes).
 |allowedProperties|object|false|-| Restrict allowed properties that may be part of query.<br />More information [here](Usage#allowed-properties).
@@ -284,8 +284,9 @@ The search component combine both previous components. That permit you to load t
 |customColumns|object|false|-| permit to customize collection headers and cells rendering.<br />More information [here](Usage#custom-columns).
 |filter|object|false|-| The filter to apply when requesting server.<br/>More information on filter format [here](Query-filter-format).
 |directQuery|boolean|false|true| Request server and display results when component is mounted.
-|limit|integer|true|-| The count limit of fetched items
-|offset|string|false|0| The offset of items to fetch
+|limit|number|true|-| The count limit of fetched items
+|offset|number|false|0| The offset of items to fetch
+|orderBy|array|false|-| Array of column ids (strings) or order objects `{ column: string, order: 'asc'\|'desc' }` (e.g. `['name']` or `[{ column: 'created_at', order: 'desc' }]`)
 |quickSort|boolean|false|true| Display quick sort (permit to sort results when click on collection column header).
 |postRequest|function|false|-| Function called just after querying server (permit to modify fetched items).
 |allowedCollectionTypes|array|false|['pagination']| Determine if collection is paginated or with infinite scroll. Allowed values are `pagination` and `infinite`. if both are given, user will be able to switch from one to the other.
