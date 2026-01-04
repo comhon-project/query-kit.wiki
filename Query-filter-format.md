@@ -1,8 +1,8 @@
 # Intro
-Query filter permit to build complex request to fetch data from sever according given filter. There are 4 types of filter to understand; condition, scope, group and relationship condition. When you pass query filter to `Builder` or `Search` components it must be of type group.
+Query filter permits to build complex requests to fetch data from server according to a given filter. There are 4 types of filter to understand: condition, scope, group and relationship condition. When you pass query filter to `Builder` or `Search` components it must be of type group.
 
 # Condition
-A condition filter contains at least a property and an operator. It may contains a value. The property MUST NOT correspond to a relationship.
+A condition filter contains at least a property and an operator. It may contain a value. The property MUST NOT correspond to a relationship.
 ```JS
 {
   type: 'condition',
@@ -12,8 +12,8 @@ A condition filter contains at least a property and an operator. It may contains
 }
 ```
 
-# group
-A group filter contains at least an operator. It may contains filters. Each filter might be a condition, a scope, a group or relationship condition.
+# Group
+A group filter contains at least an operator. It may contain filters. Each filter might be a condition, a scope, a group or relationship condition.
 ```JS
 {
   type: 'group',
@@ -35,7 +35,7 @@ A group filter contains at least an operator. It may contains filters. Each filt
 ```
 
 # Relationship condition
-A condition filter contains at least a property and an operator. It may contains a filter. The property MUST correspond to a relationship. The filter might be a condition, a scope, a group or relationship condition.
+A relationship condition filter contains at least a property and an operator. It may contain a filter. The property MUST correspond to a relationship. The filter might be a condition, a scope, a group or relationship condition.
 ```JS
 {
   type: 'relationship_condition',
@@ -51,7 +51,7 @@ A condition filter contains at least a property and an operator. It may contains
 ```
 
 # Scope
-A scope is like a condition but is not related to a property. It contains at least an id. It may contains a value and an operator. The scope might be defined on the model schema or in the [computed scopes](Usage#computed-scopes)
+A scope is like a condition but is not related to a property. It contains at least an id. It may contain parameters (an array of values). The scope might be defined on the entity schema or in the [computed scopes](Usage#computed-scopes).
 ```JS
 {
   type: 'group',
@@ -59,18 +59,12 @@ A scope is like a condition but is not related to a property. It contains at lea
   filters: [
     {
       type: 'scope',
-      id: 'my_scope_without_value',
+      id: 'my_scope_without_parameters',
     },
     {
       type: 'scope',
-      id: 'my_scope_with_value_without_operator',
-      value: 'a_value',
-    },
-    {
-      type: 'scope',
-      id: 'my_scope_with_value_with_operator',
-      value: 'a_value',
-      operator: '=',
+      id: 'my_scope_with_parameters',
+      parameters: ['value_one', 'value_two'],
     },
   ]
 }
@@ -78,7 +72,7 @@ A scope is like a condition but is not related to a property. It contains at lea
 
 # Interactions
 ## Visible
-A filter is visible by default but you can make it not visible by user.
+A filter is visible by default but you can make it not visible to the user.
 ```JS
 {
   type: 'condition',
@@ -89,7 +83,7 @@ A filter is visible by default but you can make it not visible by user.
 }
 ```
 ## Editable
-A filter is editable by default but you can make it not editable by user.
+A filter is editable by default but you can make it not editable by the user.
 ```JS
 {
   type: 'condition',
@@ -100,7 +94,7 @@ A filter is editable by default but you can make it not editable by user.
 }
 ```
 ## Removable
-A filter is removable by default but you can make it not removable by user.
+A filter is removable by default but you can make it not removable by the user.
 ```JS
 {
   type: 'condition',
@@ -139,7 +133,7 @@ const filter = ref({
 </script>
 
 <template>
-  <Builder model="user" v-model="filter"/>
+  <Builder entity="user" v-model="filter"/>
 </template>
 ```
 The builder will appear with an empty condition on last_name and with a filled condition on birth_date.
