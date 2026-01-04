@@ -33,7 +33,7 @@ const config = {
 
 the injected data object contains following values: 
 ```JS
-data.model // the model name
+data.entity // the entity id (user, company, post, etc...)
 data.order // the order of requested items
 data.offset // the offset of the first returned result (pagination)
 data.limit // the count limit of returned items (pagination)
@@ -95,14 +95,14 @@ const config = {
 |-|-|-
 |schemaLoader|function or object|true
 
-The schema loader that will load your models structure. If config is an object, it MUST contain `load` property that contain a value of type function.
-The load function MUST return a promise that contains the model structure. the first parameter is the model name.
+The schema loader that will load your entities structures. If config is an object, it MUST contain `load` property that contain a value of type function.
+The load function MUST return a promise that contains the entity structure. the first parameter is the entity id.
 
 Example : 
 ```JS
-const schemaLoader = async (modelName) => {
-  if (modelName != 'user') {
-    throw new Error('only user model for example');
+const schemaLoader = async (entity) => {
+  if (entity != 'user') {
+    throw new Error('only user entity for example');
   }
   return {
     properties: [
@@ -121,7 +121,7 @@ const config = {
 }
 ```
 Of course, shemas should be retrieved from server.
-In the previous example we can see that the `user` model has 4 properties but only 2 are filtrable.
+In the previous example we can see that the `user` schema has 4 properties but only 2 are filtrable.
 
 You can find an example of a schema that describe a `user` [here](https://github.com/comhon-project/query-kit/blob/main/packages/vue/src/__tests__/assets/schemas/user/schema.js).
 
@@ -245,7 +245,7 @@ const config = {
 |-|-|-
 |cellPropertyRenderers|object|false
 
-You may define some callbacks or components to render values in the collection. Each callback or component must be associated to a model property.
+You may define some callbacks or components to render values in the collection. Each callback or component must be associated to an entity property.
 ```JS
 const config = {
   cellPropertyRenderers: {
@@ -335,13 +335,13 @@ The fallback locale to use when a translation is not found in current locale.
 |schemaLocaleLoader|function or object|false
 
 You may define translations for your schema properties. If config is an object, it MUST contain `load` property that contain a value of type function.
-The load function MUST return a promise that contains transaltions. the first parameter is the model name. the second is the current locale.
+The load function MUST return a promise that contains translations. the first parameter is the entity schema id. the second is the current locale.
 
 Example : 
 ```JS
-const schemaLoader = async (modelName, locale) => {
-  if (modelName != 'user') {
-    throw new Error('only user model for example');
+const schemaLoader = async (entity, locale) => {
+  if (entity != 'user') {
+    throw new Error('only user entity for example');
   }
   if (locale == 'en') {
     return {
